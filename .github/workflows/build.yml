@@ -1,0 +1,31 @@
+
+name: Build Better Enchanting
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '*.zip'
+      - '.github/workflows/build.yml'
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Extract source
+        run: |
+          unzip -q BetterEnchanting-Tinixer-source.zip -d extracted
+
+      - name: Build JAR
+        run: |
+          cd extracted/BetterEnchanting-Tinixer
+          chmod +x gradlew
+          ./gradlew build
+
+      - name: Upload JAR
+        uses: actions/upload-artifact@v4
+        with:
+          name: BetterEnchanting-JAR
+          path: extracted/BetterEnchanting-Tinixer/build/libs/*.jar
